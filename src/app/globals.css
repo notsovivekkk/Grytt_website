@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* Grytt Design Tokens */
+:root {
+  --bg: #000000;
+  --surface: #1A1A1A;
+  --surface-raised: #1E1E1E;
+  --surface-info: #242424;
+  --accent: #FF3C00;
+  --accent-gradient: linear-gradient(90deg, #FF3700, #992100);
+  --text-primary: #FFFFFF;
+  --text-secondary: #808080;
+  --text-tertiary: #444444;
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --radius-pill: 999px;
+  --spacing-screen: 20px;
+}
+
+@theme {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-jakarta: var(--font-plus-jakarta-sans), sans-serif;
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-info: var(--surface-info);
+}
+
+/* Custom font utility classes */
+.font-inter {
+  font-family: var(--font-inter), sans-serif;
+}
+
+.font-jakarta {
+  font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+/* Custom Keyframe Animations */
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseLine {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Utility classes for animations */
+.animate-fade-up {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.animate-pulse-line {
+  animation: pulseLine 1.8s infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-inter), sans-serif;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    to right,
+    #FF3C00 20%,
+    #FFA580 40%,
+    #FF3C00 60%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textShimmer 4s linear infinite;
+}
+
+@keyframes textShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: -200% center; }
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Bürocratik Nav Hover Link Reveal */
+.menu-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-bottom: 2px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.link-default,
+.link-hover {
+  display: block;
+  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 24px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.link-default {
+  color: #FFFFFF;
+}
+
+.link-hover {
+  position: absolute;
+  top: 0; left: 0;
+  color: #FF3C00;
+  transform: translateY(105%);
+}
+
+.menu-link:hover .link-default {
+  transform: translateY(-105%);
+}
+
+.menu-link:hover .link-hover {
+  transform: translateY(0%);
+}
+
+
